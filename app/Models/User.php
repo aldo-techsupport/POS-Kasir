@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     protected $keyType = 'string';
     public $incrementing = false;
@@ -48,6 +50,11 @@ class User extends Authenticatable
         return $this->hasMany(Sale::class, 'cashier_id');
     }
 
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return in_array($this->role, ['SUPERADMIN', 'ADMIN', 'KASIR', 'CEKHARGA']);
+    }
+
     public function isSuperAdmin(): bool
     {
         return $this->role === 'SUPERADMIN';
@@ -61,5 +68,10 @@ class User extends Authenticatable
     public function isKasir(): bool
     {
         return $this->role === 'KASIR';
+    }
+
+    public function isCekHarga(): bool
+    {
+        return $this->role === 'CEKHARGA';
     }
 }

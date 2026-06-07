@@ -57,7 +57,17 @@ class DatabaseSeeder extends Seeder
             'branch_id' => $branch->id,
         ]);
 
-        // 6. Produk + Stok
+        // 6. CEK HARGA
+        User::create([
+            'name'      => 'Cek Harga',
+            'email'     => 'cekharga@raffi.test',
+            'password'  => Hash::make('password123'),
+            'role'      => 'CEKHARGA',
+            'store_id'  => $store->id,
+            'branch_id' => $branch->id,
+        ]);
+
+        // 7. Produk + Stok
         $products = [
             ['name' => 'Es Teh Manis', 'sku' => 'ETM-001', 'price' => 5000],
             ['name' => 'Es Jeruk', 'sku' => 'EJ-001', 'price' => 7000],

@@ -13,30 +13,6 @@ use App\Helpers\PosHelper;
 
 class PosController extends Controller
 {
-    public function index()
-    {
-        $user = Auth::user();
-
-        if (!$user->branch_id) {
-            return view('pos.index', ['products' => collect(), 'noBranch' => true, 'user' => $user]);
-        }
-
-        $products = Product::where('store_id', $user->store_id)
-            ->orderBy('name')
-            ->with(['stocks' => fn($q) => $q->where('branch_id', $user->branch_id)])
-            ->get()
-            ->map(fn($p) => [
-                'id'    => $p->id,
-                'name'  => $p->name,
-                'sku'   => $p->sku,
-                'price' => $p->price,
-                'stock' => $p->stocks->first()?->quantity ?? 0,
-                'image' => $p->image ? \Illuminate\Support\Facades\Storage::url($p->image) : null,
-            ]);
-
-        return view('pos.index', compact('products', 'user'));
-    }
-
     public function checkout(Request $request)
     {
         $request->validate([
