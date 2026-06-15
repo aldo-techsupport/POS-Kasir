@@ -50,17 +50,17 @@
 
             {{-- Header stats --}}
             <div class="pos-stats">
-                <div class="pos-card pos-stat pos-stat--wide">
-                    <span class="pos-stat-label">Total</span>
-                    <span class="pos-stat-total" x-text="formatRupiah(total)"></span>
+                <div class="pos-card pos-stat">
+                    <span class="pos-stat-label">Kasir</span>
+                    <span class="pos-stat-name">{{ $user->name }}</span>
                 </div>
                 <div class="pos-card pos-stat pos-stat--center">
                     <span class="pos-stat-label">Banyak Item</span>
                     <span class="pos-stat-big" x-text="totalQty"></span>
                 </div>
-                <div class="pos-card pos-stat">
-                    <span class="pos-stat-label">Kasir</span>
-                    <span class="pos-stat-name">{{ $user->name }}</span>
+                <div class="pos-card pos-stat pos-stat--wide">
+                    <span class="pos-stat-label">Total</span>
+                    <span class="pos-stat-total" x-text="formatRupiah(total)"></span>
                 </div>
             </div>
 
@@ -222,6 +222,7 @@
         .pos-stat{padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
         .pos-stat--wide{grid-column:span 2}
         .pos-stat--center{align-items:center}
+        .pos-stat--wide{align-items:flex-end;text-align:right}
         .pos-stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;font-weight:500}
         .pos-stat-total{font-size:34px;font-weight:700;color:#dc2626;line-height:1.1}
         .pos-stat-big{font-size:30px;font-weight:700;color:#0f172a}
